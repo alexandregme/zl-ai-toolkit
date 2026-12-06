@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `zljs-check`: in a Next.js app, the root layout exports the `viewport` of zljs, from `@alexandregme/zljs/next/config`, or its own `viewport` that spreads it. Without its `viewportFit: "cover"` the safe areas of a phone measure 0, and `TopNav` and `BottomNav` lose the room they keep for them. An app on a zljs without that entry is asked for `viewportFit: "cover"` in its own `viewport` instead
+
 ## [1.0.5] - 2026-11-12
 
 ### Changed
