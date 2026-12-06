@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-06
+
 ### Added
 
 - `zljs-check`: in a Next.js app, the root layout exports the `viewport` of zljs, from `@alexandregme/zljs/next/config`, or its own `viewport` that spreads it. Without its `viewportFit: "cover"` the safe areas of a phone measure 0, and `TopNav` and `BottomNav` lose the room they keep for them. An app on a zljs without that entry is asked for `viewportFit: "cover"` in its own `viewport` instead
@@ -64,7 +66,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 The state of the plugin before versions: runner agents, `project-check`, `dual-review` and the git agents.
 
-[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.5...HEAD
+[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.6...HEAD
+[1.0.6]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.2...v1.0.3
