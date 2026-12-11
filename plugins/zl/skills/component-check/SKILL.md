@@ -35,6 +35,7 @@ Read `<name>.tsx` and its types file:
 - **Reuse existing primitives** → error when the component renders by hand something the library already has as a component: a raw `<button>` while there is a `Button`, an inline `<svg>` or a glyph like `×` while there is an `Icon`, an `<h1>`…`<h6>` while there is a `Heading`. List the library's components first (the component folders found above), then compare. Reusing keeps one source of truth: a restyle of `Button` reaches every place that uses it. Report the replacement (e.g. `<button>×</button>` → `<Button icon="X" aria-label="Remover" onClick={onRemove} />`); apply it only after the user agrees, since it changes how the component looks.
 
 - **Case-specific behavior stays in its component** → error when a primitive gets a prop that only makes sense for one case the library already covers with its own component (e.g. `spin` on `Icon` while `Spinner` exists — `<Icon name="Trash2" spin />` would type-check but has no use). Keep the primitive generic and put the behavior in the specific component, which composes the primitive (`Spinner` = spinning wrapper around `<Icon name="LoaderCircle" size="xl" />`). One way to do each thing.
+- **The JSX only reads values** → error when the JSX of `<name>.tsx` calls a function or works out a value: a style call (`className={textarea({ invalid })}`, a slot such as `className={base()}`), a ternary or a condition in an attribute (`aria-invalid={error ? true : undefined}`, `disabled={!complete || loading}`), a template or a join (`` {`${length}/${max}`} ``). Work each value out at the top of the component, in a `const` named for what it is (`const textareaClass = textarea({ invalid })`, `const ariaInvalid = invalid || undefined`, `const sendDisabled = !complete || loading`), and pass only the name. Inside a `.map`, use a block body with its own `const`s. The rule is for the component's own JSX: rendering children (`{children}`), a `&&` that shows a block (`{loading && <Spinner />}`) and the props spread from a hook (`{...field}`) stay. Fix 5 moves them.
 - **Reuse shared types** → error when the types file declares a literal union that already exists as a shared type (e.g. `color?: "blue" | "green" | …` while `core/types` exports `DataColor`). List the shared types first (the `types/` folder, `*.types.ts`), then compare each union prop. Replace it with the shared type (`color?: DataColor`); if the shared type has extra values, the component must support them too (add the missing variants to `<name>.styles.ts` and to the stories) — ask the user first when it adds a value to the public API.
 
 ## Accessibility
@@ -179,8 +180,8 @@ These are file-organization fixes: they move code without changing behavior. Run
 
 **2. Styles inside `<name>.tsx`** — class-name maps or class strings (`const levelStyles = { 1: "text-3xl font-bold" }`, `[a, b].join(" ")` building `className`):
 1. Move them to `<name>.styles.ts` as one `tv()` from `tailwind-variants`, exported as the camelCase component name (`export const heading = tv({...})`): each map → a key in `variants`; the prop's default → `defaultVariants`; fixed classes → `base`.
-2. In `<name>.tsx`, replace the maps and the join with `className={heading({ level, color })}`.
-3. Literal `className="..."` on inner elements (e.g. a remove `<button>` inside the tag) are styles too: turn the `tv()` into `slots` (`base` for the root, one slot per inner element, variants target a slot: `blue: { base: "…" }`), then `const { base, remove } = tag({ color })` and `className={remove()}`.
+2. In `<name>.tsx`, replace the maps and the join with `const headingClass = heading({ level, color })` at the top of the component and `className={headingClass}` (fix 5: the JSX only reads values).
+3. Literal `className="..."` on inner elements (e.g. a remove `<button>` inside the tag) are styles too: turn the `tv()` into `slots` (`base` for the root, one slot per inner element, variants target a slot: `blue: { base: "…" }`), then, at the top, `const { base, remove } = tag({ color })` and `const removeClass = remove()`, and `className={removeClass}`.
 
 **3. Constants inside `<name>.tsx`** — non-style lookup tables or lists at module level (`const tags = { 1: "h1", … }`):
 1. Move them to `<name>.const.ts`, with a name prefixed by the component (`headingTags`), and import them back.
@@ -189,6 +190,11 @@ These are file-organization fixes: they move code without changing behavior. Run
 **4. Props declared inside `<name>.tsx`** (`export interface TagProps` in `tag.tsx`):
 1. Move the interface/types to `<name>.interface.ts` (with the imports it needs) and `import type` it back in `<name>.tsx`.
 2. Point `index.ts` (and any other import of the type) to the new file: `export type { TagProps } from "./<name>.interface"`.
+
+**5. Values worked out in the JSX** (the rule "The JSX only reads values" above):
+1. For each call, ternary, condition or template in an attribute or a text node, add a `const` at the top of the component, after the hooks and before the handlers, named for what it holds: `<part>Class` for a style (`textareaClass`, `actionsClass`), the attribute's idea for the rest (`ariaInvalid`, `describedBy`, `startDisabled`, `countText`).
+2. Replace the expression in the JSX with that name. A component written as `=> (<jsx />)` becomes `=> { const …; return (<jsx />); }`. Inside a `.map`, give the callback a block body and its own `const`s.
+3. Don't change what the value is: `error ? true : undefined` becomes `const ariaInvalid = invalid || undefined`, never `Boolean(error)`, which would render `aria-invalid="false"`.
 
 Values used only inside the component body (derived from props) stay in `<name>.tsx`.
 
@@ -206,7 +212,7 @@ One table, one row per component, then the non-components list:
 | button | ❌ | stories missing: color info; variant link; link+primary, link+danger, link+none | — |
 | sidebar | ❌ | a11y: label-content-name-mismatch (Default, Collapsed); home link has no aria-current | — |
 
-Fixed: heading — styles → heading.styles.ts, constants → heading.const.ts (tests 9/9 before and after)   ← only if a fix ran
+Fixed: heading — styles → heading.styles.ts, constants → heading.const.ts, 3 values out of the JSX (tests 9/9 before and after)   ← only if a fix ran
 Not components: types, http, state
 ```
 

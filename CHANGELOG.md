@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `features-check`: called locally, it reads the app's pages from the repo's `page:` labels, runs the feature checks on `origin/main`, keeps one GitHub issue per check and file signed with the pages that reach the file through their imports, and fixes the issues one by one, each on its own branch with a PR that closes it, through the new `feature-fixer` agent. The first check, `thunks`, asks for HTTP calls only inside `features/<feature>/thunks/<name>.thunk.ts`, through the `zl/no-http-outside-thunks` rule of `@alexandregme/zl-quality-kit/eslint/thunks`. `features-fix` runs the same fix in the working tree, and `pages` syncs the labels from this machine
+- `component-check` checks that the JSX of a component only reads values: a style call (`className={textarea({ invalid })}`), a ternary or condition in an attribute (`aria-invalid={error ? true : undefined}`) or a template is an error, and fix 5 moves each one to a named `const` at the top of the component. Fix 2 now writes the styles it moves that way too
+
 ## [1.0.6] - 2026-12-06
 
 ### Added
