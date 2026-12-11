@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-11
+
 ### Added
 
 - `features-check`: called locally, it reads the app's pages from the repo's `page:` labels, runs the feature checks on `origin/main`, keeps one GitHub issue per check and file signed with the pages that reach the file through their imports, and fixes the issues one by one, each on its own branch with a PR that closes it, through the new `feature-fixer` agent. The first check, `thunks`, asks for HTTP calls only inside `features/<feature>/thunks/<name>.thunk.ts`, through the `zl/no-http-outside-thunks` rule of `@alexandregme/zl-quality-kit/eslint/thunks`. `features-fix` runs the same fix in the working tree, and `pages` syncs the labels from this machine
@@ -71,7 +73,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 The state of the plugin before versions: runner agents, `project-check`, `dual-review` and the git agents.
 
-[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.6...HEAD
+[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.7...HEAD
+[1.0.7]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.3...v1.0.4
