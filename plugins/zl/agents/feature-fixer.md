@@ -27,7 +27,7 @@ Read the guide first, all of it. It is the contract for how the code must end up
 ## Never
 
 - Silence anything: no `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `.skip`, a deleted test or a loosened assertion. A test deleted because the code it tested moved is replaced by one where the code went.
-- Rename a file into an allowed path without moving the code's role (a service renamed to `.thunk.ts` that isn't a thunk), or move client code into `server/` to dodge the rule.
+- Rename a file into an allowed path without moving the code's role (a service renamed to `.thunks.ts` that isn't a thunk), or move client code into `server/` to dodge the rule.
 - Edit `package.json`, the lockfile, `eslint.config.*`, `tsconfig.json`, `next.config.*`, `vitest.config.*` or `node_modules`.
 - Fix another item, even in the same feature: the dispatcher sends them one at a time, and each is its own issue.
 

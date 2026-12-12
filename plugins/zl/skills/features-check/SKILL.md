@@ -1,6 +1,6 @@
 ---
 name: features-check
-description: Use when the user calls the features check on an app — it reads the app's pages from the repo's "page:" labels on GitHub, runs the feature checks (first, HTTP calls only inside feature thunks, features/<feature>/thunks/<name>.thunk.ts), opens or updates one GitHub issue per check and file signed with the pages that reach it, and then fixes the issues one by one, each on its own branch from origin/main with its own pull request that closes it. Runs locally, on demand. With dry-run it only prints; with issues-only it stops before the loop.
+description: Use when the user calls the features check on an app — it reads the app's pages from the repo's "page:" labels on GitHub, runs the feature checks (first, HTTP calls only inside feature thunks, features/<feature>/store/<feature>.thunks.ts), opens or updates one GitHub issue per check and file signed with the pages that reach it, and then fixes the issues one by one, each on its own branch from origin/main with its own pull request that closes it. Runs locally, on demand. With dry-run it only prints; with issues-only it stops before the loop.
 argument-hint: "[dry-run | issues-only] [check-id] [limit]"
 ---
 
@@ -26,7 +26,7 @@ Asking for this skill is asking for the issues and the PRs: open them without as
 
 | id | What it asks | How it finds it |
 |---|---|---|
-| `thunks` | An HTTP call (`fetch`, `XMLHttpRequest`, `axios`, `ky`…) lives only in a thunk at `features/<feature>/thunks/<name>.thunk.ts`; components and hooks only dispatch it. Server code goes in a `server/` folder or `app/api/`. | The rule `zl/no-http-outside-thunks` of the kit's ESLint config (an error; a warning while the issues are open), run through the app's own ESLint |
+| `thunks` | An HTTP call (`fetch`, `XMLHttpRequest`, `axios`, `ky`…) lives only in the feature's thunks at `features/<feature>/store/<feature>.thunks.ts`, next to its slice; components and hooks only dispatch it. Server code goes in a `server/` folder or `app/api/`. | The rule `zl/no-http-outside-thunks` of the kit's ESLint config (an error; a warning while the issues are open), run through the app's own ESLint |
 
 A new check is one entry in `scripts/features/checks.mjs` and one fix guide in `skills/features-fix/checks/<id>.md`.
 

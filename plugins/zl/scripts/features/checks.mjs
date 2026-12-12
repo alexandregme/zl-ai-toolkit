@@ -39,11 +39,11 @@ export const CHECKS = [
     id: "thunks",
     label: "check: thunks",
     description:
-      "HTTP calls only inside feature thunks: features/<feature>/thunks/<name>.thunk.ts",
+      "HTTP calls only inside feature thunks: features/<feature>/store/<feature>.thunks.ts",
     rule: "zl/no-http-outside-thunks",
     title: (file) => `HTTP call outside a thunk: ${file}`,
     explain:
-      "An HTTP call (`fetch`, `XMLHttpRequest`, `axios`…) lives only in a thunk at `features/<feature>/thunks/<name>.thunk.ts`, so components and hooks stay clean and only dispatch it. Server code goes in a `server/` folder or in `app/api/`.",
+      "An HTTP call (`fetch`, `XMLHttpRequest`, `axios`…) lives only in the feature's thunks at `features/<feature>/store/<feature>.thunks.ts`, next to its slice, so components and hooks stay clean and only dispatch it. Server code goes in a `server/` folder or in `app/api/`.",
     async run(root) {
       const rule = "zl/no-http-outside-thunks";
       // Kit 2.7+: the rule is in the app's own config, maybe lowered to a
