@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/settings/sync.mjs`: writes into an app's `.claude/settings.json` what the zl plugin needs there (the `zl-ai-toolkit` marketplace with auto-update, the `zl` plugin enabled and the allow rules of `setup-permissions`), keeping every other key. Plain Node, runs locally (`node sync.mjs [app] [--check]`) and in the weekly `zl-ai-toolkit` workflow of zl-workflows, which runs it from `main` in every app and opens a PR when the file changed
+
+### Changed
+
+- `zljs-update`: the weekly `zljs-update` workflow now runs on Tuesdays, the day before the kit's
+
 ## [1.0.7] - 2026-12-11
 
 ### Added
