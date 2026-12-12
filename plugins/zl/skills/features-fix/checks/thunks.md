@@ -1,6 +1,6 @@
 # Check `thunks`: HTTP calls only inside feature thunks
 
-Rule `zl/no-http-outside-thunks` of the kit's ESLint config. It is an error; `zl-lint init` lowers it to a warning in `eslint.config.mjs` while the app has calls outside thunks, and the skill (never this item's fix) puts it back once the last one is fixed. An HTTP call (`fetch`, `XMLHttpRequest`, `axios`, `ky`…) lives only in `features/<feature>/thunks/<name>.thunk.ts`. Components and hooks only dispatch the thunk, and the slice of the feature keeps what came back. Allowed outside thunks: `app/api/`, any `server/` folder, and tests.
+Rule `zl/no-http-outside-thunks` of the kit's ESLint config. It is an error; `zl-lint init` lowers it to a warning in `eslint.config.mjs` while the app has calls outside thunks, and the skill (never this item's fix) puts it back once the last one is fixed. An HTTP call (`fetch`, `XMLHttpRequest`, `axios`, `ky`…) lives only in the feature's thunks, `features/<feature>/store/<feature>.thunks.ts`, next to its slice. Components and hooks only dispatch the thunk, and the slice of the feature keeps what came back. Allowed outside thunks: `app/api/`, any `server/` folder, and tests.
 
 Every call going through a thunk is what lets the app see, in one place, that it is waiting on the network (a global loader listens to the thunks' `pending`/`fulfilled`/`rejected`). A call left in a component is invisible to it.
 
@@ -37,9 +37,15 @@ export const createAppAsyncThunk = createAsyncThunk.withTypes<{
 
 `import type` keeps the store → slice → thunk → store cycle out of the runtime.
 
-## 3. The thunk
+## 3. The feature's store and its thunks
 
-One file per call, named by what it does, in the language of the code around it: `features/<feature>/thunks/<verb>-<thing>.thunk.ts`, plus `features/<feature>/thunks/index.ts` re-exporting it and `export * from "./thunks"` in the feature's `index.ts`.
+A feature keeps its Redux pieces in one folder, `features/<feature>/store/`:
+
+- `<feature>.slice.ts` — the slice;
+- `<feature>.thunks.ts` — **every thunk of the feature**, one export per call, named by what it does in the language of the code around it (`buscarEncerrados`, `anotarNoCrm`);
+- `index.ts` — re-exports what the rest of the app uses, and the feature's `index.ts` has `export * from "./store"`.
+
+When the feature still keeps its slice somewhere else (`state/ligacoes-slice.ts`), its first thunk moves it: `mv` the folder to `store/`, the slice to `<feature>.slice.ts` and its test to `<feature>.slice.test.ts`, then fix every import (the folder's `index.ts`, `core/state/store.ts`, hooks, tests). A feature with no slice yet starts `store/` with the thunks file. A later thunk of the same feature goes into the same `<feature>.thunks.ts`.
 
 The body is the old service's body, moved, with three changes:
 
@@ -48,7 +54,7 @@ The body is the old service's body, moved, with three changes:
 - the return type is the data, as before.
 
 ```ts
-// features/encerrados/thunks/buscar-encerrados.thunk.ts
+// features/encerrados/store/encerrados.thunks.ts
 import { createAppAsyncThunk } from "@/core/state";
 import type { Encerrado } from "@/core/types/encerrado";
 
@@ -132,7 +138,7 @@ A file only `app/api/**` or other server files use moves as it is to `src/core/s
 
 ## 6. Tests
 
-- The old service test becomes the thunk's test, next to it (`<name>.thunk.test.ts`): keep `vi.stubGlobal("fetch", …)` and its cases, dispatch on `makeStore()` and assert the state through the slice's selectors, or `await expect(store.dispatch(thunk(arg)).unwrap()).rejects…` for a write. Assert `fetch` was called with the URL, method and body as before; `signal` is extra, so use `expect.objectContaining` for the init.
+- The old service test becomes the thunk's test, in `<feature>.thunks.test.ts` next to the thunks file (one `describe` per thunk): keep `vi.stubGlobal("fetch", …)` and its cases, dispatch on `makeStore()` and assert the state through the slice's selectors, or `await expect(store.dispatch(thunk(arg)).unwrap()).rejects…` for a write. Assert `fetch` was called with the URL, method and body as before; `signal` is extra, so use `expect.objectContaining` for the init.
 - Tests of hooks, components and pages that `vi.mock("@/core/services/<file>")` stop mocking the service: stub `fetch` instead, render with a real store (the app's `makeStore()` through the same provider the test already uses), and keep asserting what the user sees.
 - The slice test drops the removed reducers and covers the three cases, including the `aborted` one.
 
