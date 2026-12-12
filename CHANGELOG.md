@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - `thunks` check and its guide: a feature's thunks live in `features/<feature>/store/<feature>.thunks.ts`, next to its slice (`<feature>.slice.ts`), as the kit's rule now requires; the first thunk of a feature moves its slice folder to `store/`, and the thunks of an old `thunks/` folder into `<feature>.thunks.ts`
+- `thunks` guide: the thunks import `createAppAsyncThunk` from its own file, not from the `@/core/state` barrel, which would make a store → slice → thunks → store cycle at runtime
 
 ## [1.0.9] - 2026-12-12
 

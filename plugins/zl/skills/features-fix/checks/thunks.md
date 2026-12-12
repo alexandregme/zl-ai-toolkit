@@ -37,6 +37,8 @@ export const createAppAsyncThunk = createAsyncThunk.withTypes<{
 
 `import type` keeps the store → slice → thunk → store cycle out of the runtime.
 
+The thunks import the helper **from its own file**, `@/core/state/create-app-async-thunk`, never from the `@/core/state` barrel: the slice imports the thunks for its `extraReducers`, and the barrel loads `store.ts`, which loads the slice — a runtime cycle that leaves `createAppAsyncThunk` undefined (`createAppAsyncThunk is not a function` in the tests).
+
 ## 3. The feature's store and its thunks
 
 A feature keeps its Redux pieces in one folder, `features/<feature>/store/`:
@@ -57,7 +59,7 @@ The body is the old service's body, moved, with three changes:
 
 ```ts
 // features/encerrados/store/encerrados.thunks.ts
-import { createAppAsyncThunk } from "@/core/state";
+import { createAppAsyncThunk } from "@/core/state/create-app-async-thunk";
 import type { Encerrado } from "@/core/types/encerrado";
 
 /** Keep the old service's doc comment: why it calls the app's own origin, why it fails loudly. */
