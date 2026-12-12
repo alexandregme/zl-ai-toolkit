@@ -26,7 +26,7 @@ Asking for this skill is asking for the issues and the PRs: open them without as
 
 | id | What it asks | How it finds it |
 |---|---|---|
-| `thunks` | An HTTP call (`fetch`, `XMLHttpRequest`, `axios`, `ky`…) lives only in a thunk at `features/<feature>/thunks/<name>.thunk.ts`; components and hooks only dispatch it. Server code goes in a `server/` folder or `app/api/`. | The rule `zl/no-http-outside-thunks` of `@alexandregme/zl-quality-kit/eslint/thunks`, run through the app's own ESLint |
+| `thunks` | An HTTP call (`fetch`, `XMLHttpRequest`, `axios`, `ky`…) lives only in a thunk at `features/<feature>/thunks/<name>.thunk.ts`; components and hooks only dispatch it. Server code goes in a `server/` folder or `app/api/`. | The rule `zl/no-http-outside-thunks` of the kit's ESLint config (an error; a warning while the issues are open), run through the app's own ESLint |
 
 A new check is one entry in `scripts/features/checks.mjs` and one fix guide in `skills/features-fix/checks/<id>.md`.
 
@@ -46,7 +46,7 @@ A new check is one entry in `scripts/features/checks.mjs` and one fix guide in `
 Run `node <ZL_FEATURES>/check.mjs .` first (prints the plan, writes nothing). Read its warnings:
 
 - `MISSING_LABEL` (a page with no label) or `STALE_LABEL` (a label whose page is gone): the issues would be signed wrong. **Stop** and offer `zl:pages`, which creates the missing labels and marks the gone pages `outdated: <route>` (or the user dispatches the app's `zl-pages` workflow themselves; never `gh workflow run`). Then call this skill again.
-- `has no eslint/thunks config`: the app's kit is older than the rule. Stop and suggest `zl:zljs-update`.
+- `has no zl/no-http-outside-thunks rule`: the app's kit is older than the rule. Stop and suggest `zl:zljs-update`.
 
 With `dry-run`, report the plan and stop (step 6 still goes back to the branch). Otherwise run `node <ZL_FEATURES>/check.mjs . --apply`:
 
@@ -63,6 +63,8 @@ With `issues-only`, report and stop here.
 Run `node <ZL_FEATURES>/check.mjs . --json`: every finding group with its `pages` and its open `issue`. Drop the ones that already have an open PR: `gh pr list --state open --search "Closes #<n> in:body" --json number,url` — report them as `PR already open`.
 
 Order: pages by number of issues, most first, ties by route; inside a page, by file; then the issues with no page. An issue shared by several pages is done once, under the first page that has it. Stop at the limit, when one was given.
+
+**The rule back to error.** While an app still has HTTP calls outside thunks, `zl-lint init` (the zl-quality-kit workflow runs it) lowers `zl/no-http-outside-thunks` to a warning in `eslint.config.mjs`, so lint keeps passing while the issues are open. When the `thunks` check finds nothing on `origin/main` and `eslint.config.mjs` still has the line `{ rules: { "zl/no-http-outside-thunks": "warn" } }`, the last item of the list removes it: when only `...zl` is left, the file goes back to the kit's template, `export { default } from "@alexandregme/zl-quality-kit/eslint";`. Branch `chore/features-thunks-error`, then step 5 without the fixer: lint, test and build must be green with the rule as an error; commit `chore(lint): <the thunks rule back to error>` in the language of the app's commits, and a PR that lists the closed `check: thunks` issues. If the check still finds files, the line stays.
 
 Print the plan (page → issues) before the first fix.
 

@@ -45,6 +45,20 @@ export const CHECKS = [
     explain:
       "An HTTP call (`fetch`, `XMLHttpRequest`, `axios`…) lives only in a thunk at `features/<feature>/thunks/<name>.thunk.ts`, so components and hooks stay clean and only dispatch it. Server code goes in a `server/` folder or in `app/api/`.",
     async run(root) {
+      const rule = "zl/no-http-outside-thunks";
+      // Kit 2.7+: the rule is in the app's own config, maybe lowered to a
+      // warning while the issues are open; the check reports it either way.
+      try {
+        return await eslintRule(root, rule, [
+          {
+            files: ["**/*.{js,jsx,ts,tsx,mjs,cjs}"],
+            rules: { [rule]: "error" },
+          },
+        ]);
+      } catch (error) {
+        if (!/plugin "zl"/.test(error.message)) throw error;
+      }
+      // Kits up to 2.6: only the opt-in `eslint/thunks` export has the rule.
       let config;
       try {
         ({ default: config } = await importFromApp(
@@ -53,10 +67,10 @@ export const CHECKS = [
         ));
       } catch {
         throw new Error(
-          "The app's @alexandregme/zl-quality-kit has no `eslint/thunks` config. Update the kit (zl:zljs-update) before this check.",
+          "The app's @alexandregme/zl-quality-kit has no zl/no-http-outside-thunks rule. Update the kit (zl:zljs-update) before this check.",
         );
       }
-      return eslintRule(root, "zl/no-http-outside-thunks", config);
+      return eslintRule(root, rule, config);
     },
   },
 ];
