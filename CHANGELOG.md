@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-12
+
 ### Added
 
 - `scripts/settings/sync.mjs`: writes into an app's `.claude/settings.json` what the zl plugin needs there (the `zl-ai-toolkit` marketplace with auto-update, the `zl` plugin enabled and the allow rules of `setup-permissions`), keeping every other key. Plain Node, runs locally (`node sync.mjs [app] [--check]`) and in the weekly `zl-ai-toolkit` workflow of zl-workflows, which runs it from `main` in every app and opens a PR when the file changed
@@ -81,7 +83,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 The state of the plugin before versions: runner agents, `project-check`, `dual-review` and the git agents.
 
-[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.7...HEAD
+[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.8...HEAD
+[1.0.8]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.4...v1.0.5
