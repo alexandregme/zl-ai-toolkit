@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-12
+
 ### Changed
 
 - `features-check`, the `thunks` check: runs the `zl/no-http-outside-thunks` rule from the app's own ESLint config, where the kit now has it as an error (lowered to a warning by `zl-lint init` while the app has calls outside thunks); falls back to the old opt-in `eslint/thunks` export for kits up to 2.6
@@ -88,7 +90,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 The state of the plugin before versions: runner agents, `project-check`, `dual-review` and the git agents.
 
-[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.8...HEAD
+[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.9...HEAD
+[1.0.9]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.5...v1.0.6
