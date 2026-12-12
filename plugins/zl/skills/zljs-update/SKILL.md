@@ -10,7 +10,7 @@ Updating is a version change plus whatever it breaks. This skill does the versio
 
 Nothing is committed. The user reviews the diff and commits when ready.
 
-The same updates also run weekly on GitHub, through the workflows the kit writes into the app (`zl-quality-kit.yml` on Wednesdays, `zljs-update.yml` on Thursdays, both calling `alexandregme/zl-workflows`). The `zljs-update` workflow runs this skill itself, from this plugin, with the argument `fix-only`, after it updates zljs and finds a failing check. Locally and on GitHub it is the same skill and the same `update-fixer`.
+The same updates also run weekly on GitHub, through the workflows the kit writes into the app (`zljs-update.yml` on Tuesdays, `zl-quality-kit.yml` on Wednesdays, both calling `alexandregme/zl-workflows`). The `zljs-update` workflow runs this skill itself, from this plugin, with the argument `fix-only`, after it updates zljs and finds a failing check. Locally and on GitHub it is the same skill and the same `update-fixer`.
 
 ## Mode `fix-only`
 

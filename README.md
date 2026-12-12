@@ -41,6 +41,11 @@ Colors group the agents in the terminal: read-only pnpm runners are pink, `packa
 
 Among the agents, `installer`, `update-fixer` and `feature-fixer` write files directly (via the Edit tool: the pnpm build-approval keys, the app's code from an update's error log, and the app's code for one features issue), and the green git agents write the repo: `commit` stages + commits (branching off `main` first, never pushing) and `pr` pushes + opens a PR via `gh`. `lint-runner` (\*) never hand-edits, but its `pnpm lint` script auto-fixes in place (eslint `--fix` / prettier `--write`), so a lint run can change the working tree. The dual-review agents are read-only (Codex runs read-only; the Claude reviewers use read-only git only). Three skills also modify files: `setup-permissions` (edits `.claude/settings.json`), `fix-scripts` (edits `package.json`), and `capture-permissions` (edits `.claude/settings.local.json`). Two write to GitHub through `gh`: `pages` (labels) and `features-check` (issues and labels, and through the `commit` and `pr` agents, one branch and PR per issue).
 
+### Settings sync
+`plugins/zl/scripts/settings/sync.mjs` writes into an app's `.claude/settings.json` what the plugin needs there: the `zl-ai-toolkit` marketplace with auto-update, the `zl` plugin enabled and the allow rules of `setup-permissions`. It only adds and fixes those keys, never removes anything, and a second run changes nothing. `node plugins/zl/scripts/settings/sync.mjs <app> --check` only says what would change.
+
+The weekly `zl-ai-toolkit` workflow of [zl-workflows](https://github.com/alexandregme/zl-workflows) clones this repo's `main` and runs it in every app, opening a PR when the file changed, so a merge here reaches the apps without a release.
+
 ## Install
 
 **Prerequisite — private repo over SSH.** Claude Code clones the marketplace over HTTPS, which fails for a private repo with no stored credentials (`fatal: unable to get password from user`). Tell git to use your GitHub SSH key once:
