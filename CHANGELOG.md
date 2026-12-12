@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.10] - 2026-12-12
+
 ### Changed
 
 - `thunks` check and its guide: a feature's thunks live in `features/<feature>/store/<feature>.thunks.ts`, next to its slice (`<feature>.slice.ts`), as the kit's rule now requires; the first thunk of a feature moves its slice folder to `store/`, and the thunks of an old `thunks/` folder into `<feature>.thunks.ts`
@@ -94,7 +96,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 The state of the plugin before versions: runner agents, `project-check`, `dual-review` and the git agents.
 
-[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.9...HEAD
+[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.10...HEAD
+[1.0.10]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.6...v1.0.7
