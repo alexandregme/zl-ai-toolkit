@@ -47,6 +47,8 @@ A feature keeps its Redux pieces in one folder, `features/<feature>/store/`:
 
 When the feature still keeps its slice somewhere else (`state/ligacoes-slice.ts`), its first thunk moves it: `mv` the folder to `store/`, the slice to `<feature>.slice.ts` and its test to `<feature>.slice.test.ts`, then fix every import (the folder's `index.ts`, `core/state/store.ts`, hooks, tests). A feature with no slice yet starts `store/` with the thunks file. A later thunk of the same feature goes into the same `<feature>.thunks.ts`.
 
+A feature that still has the old `thunks/` folder (`thunks/<verb>-<thing>.thunk.ts` and its `index.ts`) moves those thunks into `<feature>.thunks.ts` in the same change, and their tests into `<feature>.thunks.test.ts`; the folder goes, and the imports follow (`export * from "./thunks"` in the feature's `index.ts` becomes `export * from "./store"`). The kit's rule reports the old folder.
+
 The body is the old service's body, moved, with three changes:
 
 - `fetch` gets the thunk's `signal`, so a screen that unmounts cancels its request;
