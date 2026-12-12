@@ -53,9 +53,14 @@ When it returns, run `node <ZL_FEATURES>/check.mjs . --json --check <id>` yourse
 
 Dispatch `lint-runner` alone, then `test-runner` and `build-runner` in parallel. A failure that isn't in the baseline came from this page's fixes: hand the log to `feature-fixer` for one more round, scoped to those errors, then run the three again. What still fails is reported, with the files, and the loop goes on to the next page.
 
+## 5b. The rule back to error
+
+When the `thunks` check lists nothing after the last page and `eslint.config.mjs` has the line `{ rules: { "zl/no-http-outside-thunks": "warn" } }` that `zl-lint init` added, remove it (back to the kit's template, `export { default } from "@alexandregme/zl-quality-kit/eslint";`, when only `...zl` is left) and run lint, test and build again: the rule is an error from now on. If files are still listed, the line stays.
+
 ## 6. Report
 
 1. Per page: issue, file, result (`fixed`, `open` + why, `done earlier` for a shared item), and the files the fix touched.
 2. Lint, test and build at the end, against the baseline.
-3. The `Closes #n` lines of the fixed items with an issue, ready for the PR body.
-4. Next step: review the diff and open the PR; after the merge, the next `zl:features-check` closes what the PR didn't.
+3. Whether the thunks rule went back to error.
+4. The `Closes #n` lines of the fixed items with an issue, ready for the PR body.
+5. Next step: review the diff and open the PR; after the merge, the next `zl:features-check` closes what the PR didn't.

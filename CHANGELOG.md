@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- `features-check`, the `thunks` check: runs the `zl/no-http-outside-thunks` rule from the app's own ESLint config, where the kit now has it as an error (lowered to a warning by `zl-lint init` while the app has calls outside thunks); falls back to the old opt-in `eslint/thunks` export for kits up to 2.6
+- `features-check` and `features-fix`: once the `thunks` check finds nothing, a last step removes the warning line from `eslint.config.mjs`, so the rule is an error again (in `features-check`, its own PR on `chore/features-thunks-error`)
+
 ## [1.0.8] - 2026-12-12
 
 ### Added

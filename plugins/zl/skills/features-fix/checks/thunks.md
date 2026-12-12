@@ -1,6 +1,6 @@
 # Check `thunks`: HTTP calls only inside feature thunks
 
-Rule `zl/no-http-outside-thunks` of `@alexandregme/zl-quality-kit/eslint/thunks`. An HTTP call (`fetch`, `XMLHttpRequest`, `axios`, `ky`…) lives only in `features/<feature>/thunks/<name>.thunk.ts`. Components and hooks only dispatch the thunk, and the slice of the feature keeps what came back. Allowed outside thunks: `app/api/`, any `server/` folder, and tests.
+Rule `zl/no-http-outside-thunks` of the kit's ESLint config. It is an error; `zl-lint init` lowers it to a warning in `eslint.config.mjs` while the app has calls outside thunks, and the skill (never this item's fix) puts it back once the last one is fixed. An HTTP call (`fetch`, `XMLHttpRequest`, `axios`, `ky`…) lives only in `features/<feature>/thunks/<name>.thunk.ts`. Components and hooks only dispatch the thunk, and the slice of the feature keeps what came back. Allowed outside thunks: `app/api/`, any `server/` folder, and tests.
 
 Every call going through a thunk is what lets the app see, in one place, that it is waiting on the network (a global loader listens to the thunks' `pending`/`fulfilled`/`rejected`). A call left in a component is invisible to it.
 
