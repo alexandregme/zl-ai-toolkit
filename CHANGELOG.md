@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- `implement-feature` skill: takes one GitHub issue of an app to a pull request. It reads the issue and the repo, writes a technical analysis in the conversation and waits for the approval, then implements on a branch from `origin/main`, runs lint, test and build, and opens the PR that closes the issue, with the steps that stay for the user before merging. With `analysis-only` it stops after the analysis
+- `implement-feature` skill: takes one GitHub issue of an app to a pull request. It reads the issue and the repo, writes a technical analysis in the conversation and waits for the approval, records the decisions taken as a comment on the issue so the history stays there, then implements on a branch from `origin/main`, runs lint, test and build, and opens the PR that closes the issue, with the steps that stay for the user before merging. With `analysis-only` it stops after the analysis and its comment
 
 ## [1.0.10] - 2026-12-12
 
