@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.12] - 2026-12-28
+
 ### Added
 
 - `implement-feature` skill: takes one GitHub issue of an app to a pull request. It reads the issue and the repo, writes a technical analysis in the conversation and waits for the approval, records the decisions taken as a comment on the issue so the history stays there, then implements on a branch from `origin/main`, runs lint, test and build, and opens the PR that closes the issue, with the steps that stay for the user before merging. With `analysis-only` it stops after the analysis and its comment
@@ -101,7 +103,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 The state of the plugin before versions: runner agents, `project-check`, `dual-review` and the git agents.
 
-[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.10...HEAD
+[Unreleased]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.12...HEAD
+[1.0.12]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.10...v1.0.12
 [1.0.10]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/alexandregme/zl-ai-toolkit/compare/v1.0.7...v1.0.8
